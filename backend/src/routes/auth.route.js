@@ -1,17 +1,15 @@
-import express from "express";
-const router=express.Router();
+import express from "express"
+import {login,signup,logout,clear,users,updateProfile} from "../controller/auth.controller.js"
+import { protectRoute } from "../middleware/auth.middleware.js"
 
+const router=express.Router()
+router.post("/login",login)
 
+router.post("/signup",signup)
 
-router.get("/login",(req,res)=>{
-        res.send("Login Endpoint");
-});
-router.get("/logout",(req,res)=>{
-        res.send("Logout Endpoint");
-});
-router.get("/signin",(req,res)=>{
-        res.send("signin");
-});
+router.post("/logout",logout)
+router.delete("/clear",clear)
+router.get("/users",users)
 
-
+router.put("/update",protectRoute,updateProfile)
 export default router;
